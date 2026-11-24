@@ -1007,7 +1007,7 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 0
+            m_BoolArgument: 1
           m_CallState: 2
 --- !u!4 &444697180
 Transform:
@@ -1040,9 +1040,9 @@ MonoBehaviour:
   onClickPosition:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 808655373}
-        m_TargetAssemblyTypeName: UnityEngine.AI.NavMeshAgent, UnityEngine
-        m_MethodName: set_destination
+      - m_Target: {fileID: 808655375}
+        m_TargetAssemblyTypeName: PlayerFSMController, Assembly-CSharp
+        m_MethodName: SetTargetPosition
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1722,6 +1722,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7417293550238246511, guid: 9cf7ee14aeddf3345842f31ae56feecc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 808655373}
+    - targetCorrespondingSourceObject: {fileID: 7417293550238246511, guid: 9cf7ee14aeddf3345842f31ae56feecc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 808655375}
   m_SourcePrefab: {fileID: 100100000, guid: 9cf7ee14aeddf3345842f31ae56feecc, type: 3}
 --- !u!1 &808655372 stripped
 GameObject:
@@ -1755,6 +1758,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1812222368346907900, guid: 9cf7ee14aeddf3345842f31ae56feecc, type: 3}
   m_PrefabInstance: {fileID: 808655371}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &808655375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808655372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2331d7087b0f4b34687aa33a3de0f791, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFSMController
+  blackboard: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
