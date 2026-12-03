@@ -11,6 +11,7 @@ namespace FSM.States
     {
         // Reference to the NavMeshAgent used for movement
         protected NavMeshAgent navMeshAgent;
+        protected NavMeshObstacle navMeshObstacle;
 
         // Whether the target is moving and should be followed every frame
         private bool followMovingTarget;
@@ -34,8 +35,7 @@ namespace FSM.States
         {
             Debug.Log("Entering moveTo State");
             base.Enter();
-            navMeshAgent.enabled = true;
-            navMeshAgent.speed = blackboard.moveSpeed;
+            navMeshAgent.speed = blackboard.statblock.speed;
         }
 
         // Called when the state is exited.
@@ -43,7 +43,6 @@ namespace FSM.States
         public override void Exit()
         {
             base.Exit();
-            navMeshAgent.enabled = false;
         }
 
         // Called every frame to update movement toward the target.
@@ -58,7 +57,14 @@ namespace FSM.States
             else
             {
                 // Set destination to the current position of a moving target
-                navMeshAgent.SetDestination(blackboard.target.position);
+                if (blackboard.target is not null)
+                {
+                    navMeshAgent.SetDestination(blackboard.target.position);
+                }
+                else
+                {
+                    Debug.Log("No target found");
+                }
             }
 
             base.Step();
@@ -74,10 +80,37 @@ namespace FSM.States
             }
             else
             {
-                return Vector3.Distance(navMeshAgent.transform.position, blackboard.target.position) < blackboard.distanceThreshold;
+                if (blackboard.target)
+                {
+                    return Vector3.Distance(navMeshAgent.transform.position, blackboard.target.position) < blackboard.distanceThreshold;
+                }
+
+                return false;
+
             }
+        }
+
+        public bool TargetInFollowRange()
+        {
+            if (blackboard.target)
+            {
+                return Vector3.Distance(navMeshAgent.transform.position, blackboard.target.position) < blackboard.followRange;
+            }
+
+            return false;
+        }
+        public bool TargetInAttackRange()
+        {
+            if (blackboard.target)
+            {
+                return Vector3.Distance(navMeshAgent.transform.position, blackboard.target.position) < blackboard.statblock.range;
+            }
+
+            return false;
         }
         
         
     }
+    
+    
 }

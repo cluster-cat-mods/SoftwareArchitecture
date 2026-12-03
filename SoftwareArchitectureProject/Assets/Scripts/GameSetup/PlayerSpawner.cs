@@ -1,5 +1,6 @@
 using System;
 using DungeonGeneration;
+using EventBus;
 using UnityEngine;
 
 namespace GameSetup
@@ -12,6 +13,7 @@ namespace GameSetup
         {
             if (player == null) throw new NullReferenceException("Player object is null");
             SpawnPlayer(dungeon.graph);
+            EventBus<SpawnedPlayerEvent>.Publish(new SpawnedPlayerEvent(player));
         }
 
         private void SpawnPlayer(Graph<RectInt> graph) //O(1)

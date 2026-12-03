@@ -21,7 +21,7 @@ MonoBehaviour:
   divisionRange: 5
   fractionToRemove: 0.2
   useRandomSeed: 1
-  seed: -649754664
+  seed: 1703322274
   algorithm: 1
   dungeonPrefabs:
   - {fileID: 6870425188746005989, guid: c2643feb864243e4f8f1f2fcc7ebe7a1, type: 3}
@@ -32,6 +32,7 @@ MonoBehaviour:
   roomObjectPatterns:
   - {fileID: 11400000, guid: 019a4a0563fc429448cb6aec3c3ea9fd, type: 2}
   - {fileID: 11400000, guid: 4703e0442bd5d4e4da27459e8710aca2, type: 2}
-  delayMode: 1
+  - {fileID: 11400000, guid: 3387ad1be94c6354995f91ac963fdca9, type: 2}
+  delayMode: 0
   manualKey: 32
   stepwiseDelay: 0

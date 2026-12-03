@@ -1,16 +1,20 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace FSM
 {
+    [RequireComponent(typeof(Blackboard))]
     public abstract class Controller : MonoBehaviour
     {
         public FSM fsm;
-        public Blackboard blackboard = new();
+        public Blackboard blackboard ;
 
-        private void Update()
+        protected virtual void Update()
         {
             fsm.Step();
         }
     }
+    
+    
 }

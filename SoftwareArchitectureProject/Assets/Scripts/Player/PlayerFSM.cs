@@ -10,11 +10,11 @@ namespace Player
         private MoveToState moveToTargetState;
         private IdleState idleState;
         
-        public PlayerFSM(NavMeshAgent navMeshAgent, Blackboard blackboard)
+        public PlayerFSM(Blackboard blackboard, NavMeshAgent navMeshAgent)
         {
             this.blackboard = blackboard;
             
-            moveToPositionState = new MoveToState(navMeshAgent, blackboard, false);
+            moveToPositionState = new MoveToState(navMeshAgent,  blackboard, false);
             moveToTargetState = new MoveToState(navMeshAgent, blackboard, true);
             idleState = new IdleState(blackboard);
             
@@ -28,7 +28,7 @@ namespace Player
             idleState.transitions.Add(new Transition(() => this.blackboard.setTarget && this.blackboard.target != null, moveToTargetState));
             
             currentState = idleState;
-            idleState.Enter();
+            currentState.Enter();
         }
     }
     
